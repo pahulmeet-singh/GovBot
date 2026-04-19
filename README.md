@@ -243,8 +243,10 @@ ALLOWED_ORIGINS=https://your-frontend-project.vercel.app,https://your-frontend-p
 
 Notes:
 - `frontend/vercel.json` handles React Router rewrites for routes like `/chat` and `/admin/faq`
+- `backend/vercel.json` rewrites all backend requests to the serverless entry at `backend/api/index.js`
 - the frontend now reads `VITE_API_BASE_URL` in production-friendly API calls
 - the backend no longer hardcodes `localhost` for CORS or streaming headers
+- local development still uses `backend/server.js`, while Vercel uses the exported Express app
 
 ## Seeding Sample FAQs
 
